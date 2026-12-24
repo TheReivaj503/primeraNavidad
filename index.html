@@ -1,0 +1,972 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101426">
+<title>Feliz Navidad, amor de mi vida 🤍</title>
+
+<style>
+:root {
+  --night:#101426;
+  --night2:#1b2340;
+  --cream:#fff3d8;
+  --gold:#f4d99a;
+  --pink:#ef9ba9;
+  --muted:#c7c9dc;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,#6873ae44,transparent 48%),
+    radial-gradient(circle at 15% 75%,#7a538526,transparent 30%),
+    linear-gradient(160deg,var(--night),var(--night2) 58%,#11172b);
+  overflow-x:hidden;
+}
+
+/* ESTRELLAS */
+
+.stars {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    radial-gradient(1px 1px at 8% 18%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 22% 73%,#f7dca5 98%,transparent),
+    radial-gradient(2px 2px at 41% 32%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 67% 14%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 83% 66%,#f7dca5 98%,transparent),
+    radial-gradient(1px 1px at 92% 28%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 56% 86%,#fff 98%,transparent);
+  background-size:390px 330px;
+  animation:twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity:.3; }
+  to { opacity:1; }
+}
+
+/* NIEVE */
+
+.snow {
+  position:fixed;
+  inset:0;
+  z-index:8;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.snowflake {
+  position:absolute;
+  top:-30px;
+  left:var(--x);
+  color:#fff;
+  opacity:var(--opacity);
+  font-size:var(--size);
+  text-shadow:0 0 8px #ffffff88;
+  animation:fall var(--duration) linear infinite;
+  animation-delay:var(--delay);
+}
+
+@keyframes fall {
+  0% { transform:translate3d(0,-5vh,0) rotate(0deg); }
+  50% { transform:translate3d(35px,50vh,0) rotate(180deg); }
+  100% { transform:translate3d(-20px,110vh,0) rotate(360deg); }
+}
+
+/* SANTA Y SUS RENOS */
+
+.santa-flight {
+  position:fixed;
+  top:12%;
+  left:-390px;
+  width:360px;
+  height:115px;
+  z-index:1;
+  pointer-events:none;
+  opacity:.27;
+  animation:santaJourney 38s linear infinite;
+  filter:drop-shadow(0 0 8px #fff3d855);
+}
+
+.santa-flight svg {
+  width:100%;
+  height:100%;
+}
+
+@keyframes santaJourney {
+  0% { transform:translateX(0) translateY(0); }
+  25% { transform:translateX(35vw) translateY(-12px); }
+  50% { transform:translateX(75vw) translateY(8px); }
+  75% { transform:translateX(115vw) translateY(-10px); }
+  100% { transform:translateX(155vw) translateY(0); }
+}
+
+/* CONTENEDOR */
+
+.wrap {
+  position:relative;
+  z-index:2;
+  width:min(900px,92vw);
+  margin:auto;
+  padding:25px 0 64px;
+}
+
+/* GUIRNALDA */
+
+.garland {
+  position:relative;
+  max-width:850px;
+  height:70px;
+  margin:0 auto 20px;
+  display:flex;
+  justify-content:space-around;
+  align-items:flex-start;
+  border-top:3px solid #4c765d;
+  border-radius:50% 50% 0 0;
+}
+
+.garland:before {
+  content:"";
+  position:absolute;
+  top:-4px;
+  left:0;
+  right:0;
+  height:35px;
+  border-top:2px solid #9b855d;
+  border-radius:50%;
+}
+
+.bulb {
+  position:relative;
+  z-index:1;
+  width:13px;
+  height:19px;
+  margin-top:-2px;
+  border-radius:50% 50% 45% 45%;
+  background:#ffe6a1;
+  box-shadow:0 0 8px #ffe6a1,0 0 22px #ffe6a1aa;
+  animation:blink 1.4s ease-in-out infinite alternate;
+}
+
+.bulb:nth-child(3n) {
+  background:#e66e85;
+  box-shadow:0 0 8px #e66e85,0 0 22px #e66e85aa;
+  animation-delay:.5s;
+}
+
+.bulb:nth-child(3n + 1) {
+  background:#80bd91;
+  box-shadow:0 0 8px #80bd91,0 0 22px #80bd91aa;
+  animation-delay:1s;
+}
+
+@keyframes blink {
+  from { opacity:.45; filter:brightness(.8); }
+  to { opacity:1; filter:brightness(1.5); }
+}
+
+/* ENCABEZADO */
+
+header {
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font:11px Arial,sans-serif;
+}
+
+h1 {
+  font-size:clamp(2.2rem,7vw,4.6rem);
+  font-weight:normal;
+  line-height:1.15;
+  margin:18px 0 10px;
+}
+
+h1 em {
+  color:var(--pink);
+  font-style:normal;
+  position:relative;
+  display:inline-block;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:1.08rem;
+  line-height:1.6;
+  max-width:580px;
+  margin:0 auto;
+}
+
+.gift-message {
+  color:var(--gold);
+  font-size:.98rem;
+  font-style:italic;
+  margin:12px auto 0;
+}
+
+/* GORRITO NAVIDEÑO */
+
+.santa-hat {
+  display:inline-block;
+  position:absolute;
+  width:48px;
+  height:35px;
+  top:-27px;
+  right:5px;
+  transform:rotate(18deg);
+  z-index:3;
+}
+
+.hat-top {
+  position:absolute;
+  width:34px;
+  height:27px;
+  background:linear-gradient(135deg,#f34c50,#b91f35);
+  border-radius:90% 10% 0 0;
+  transform:rotate(-12deg);
+  left:5px;
+  top:0;
+}
+
+.hat-brim {
+  position:absolute;
+  bottom:2px;
+  left:0;
+  width:43px;
+  height:10px;
+  background:#fff8ed;
+  border-radius:50%;
+  box-shadow:0 2px 5px #0005;
+}
+
+.hat-pom {
+  position:absolute;
+  right:0;
+  top:-4px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#fff8ed;
+  box-shadow:0 0 7px #fff;
+}
+
+/* REGALO, LUNA Y PLANETA */
+
+.scene {
+  height:220px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  margin:4px 0 18px;
+}
+
+.moon {
+  position:absolute;
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,#fff4d5,#eacb91 68%,#c89d68);
+  box-shadow:0 0 55px #e9c98b55;
+  top:22px;
+  right:16%;
+  opacity:.9;
+}
+
+.planet {
+  position:absolute;
+  bottom:20px;
+  width:165px;
+  height:42px;
+  border-radius:50%;
+  background:linear-gradient(#bd9c83,#6d617b);
+  box-shadow:0 10px 24px #080b18;
+  transform:rotate(-8deg);
+}
+
+.planet:after {
+  content:"";
+  position:absolute;
+  left:23px;
+  right:23px;
+  top:8px;
+  height:9px;
+  border-radius:50%;
+  border-top:2px solid #f0d6a8aa;
+}
+
+/* CAJA DE REGALO */
+
+.gift {
+  position:relative;
+  z-index:2;
+  width:125px;
+  height:120px;
+  margin-top:15px;
+  animation:giftFloat 4s ease-in-out infinite;
+  filter:drop-shadow(0 12px 15px #05081688);
+}
+
+@keyframes giftFloat {
+  0%,100% { transform:translateY(0) rotate(-2deg); }
+  50% { transform:translateY(-9px) rotate(2deg); }
+}
+
+.gift-box {
+  position:absolute;
+  width:112px;
+  height:77px;
+  left:6px;
+  bottom:0;
+  border-radius:5px 5px 10px 10px;
+  background-color:#fff5ed;
+  background-image:
+    radial-gradient(circle at 12px 12px,#ef9ba9 2px,transparent 3px),
+    radial-gradient(circle at 30px 27px,#a98bd1 3px,transparent 4px),
+    radial-gradient(circle at 48px 12px,#8dbb83 2px,transparent 3px),
+    radial-gradient(circle at 67px 28px,#f4c66e 3px,transparent 4px),
+    radial-gradient(circle at 88px 13px,#ef9ba9 2px,transparent 3px);
+  background-size:55px 43px;
+  border:2px solid #f7d6d5;
+  box-shadow:inset 0 0 12px #e9b8b866;
+}
+
+.gift-lid {
+  position:absolute;
+  width:124px;
+  height:20px;
+  left:0;
+  bottom:69px;
+  border-radius:5px;
+  background:#fff8f0;
+  border:2px solid #f7d6d5;
+  z-index:2;
+}
+
+.gift-ribbon {
+  position:absolute;
+  width:17px;
+  height:96px;
+  left:54px;
+  bottom:0;
+  background:linear-gradient(90deg,#e77e9c,#ffc3d2,#e77e9c);
+  z-index:3;
+  box-shadow:0 0 8px #f5a7c077;
+}
+
+.gift-bow {
+  position:absolute;
+  width:35px;
+  height:25px;
+  top:0;
+  left:28px;
+  z-index:4;
+}
+
+.gift-bow:before,
+.gift-bow:after {
+  content:"";
+  position:absolute;
+  width:25px;
+  height:19px;
+  border:6px solid #ef9ba9;
+  border-radius:80% 80% 20% 80%;
+}
+
+.gift-bow:before {
+  left:-3px;
+  transform:rotate(25deg);
+}
+
+.gift-bow:after {
+  right:-9px;
+  transform:scaleX(-1) rotate(25deg);
+}
+
+.gift-knot {
+  position:absolute;
+  top:16px;
+  left:56px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#d96f91;
+  z-index:5;
+  box-shadow:0 0 8px #ffc3d2;
+}
+
+.gift-sparkle {
+  position:absolute;
+  color:#ffe4a5;
+  font-size:20px;
+  text-shadow:0 0 12px #ffe4a5;
+  animation:sparkle 2s ease-in-out infinite alternate;
+}
+
+.gift-sparkle.one {
+  top:25px;
+  right:-14px;
+}
+
+.gift-sparkle.two {
+  bottom:30px;
+  left:-18px;
+  animation-delay:.8s;
+}
+
+@keyframes sparkle {
+  from { opacity:.35; transform:scale(.8) rotate(0deg); }
+  to { opacity:1; transform:scale(1.25) rotate(25deg); }
+}
+
+/* TARJETA */
+
+.card {
+  border:1px solid #f2d8a066;
+  border-radius:26px;
+  background:linear-gradient(145deg,#ffffff12,#ffffff06);
+  box-shadow:
+    0 25px 80px #05081688,
+    inset 0 1px #ffffff22,
+    0 0 35px #e9c98b12;
+  backdrop-filter:blur(9px);
+  padding:clamp(22px,5vw,42px);
+  position:relative;
+}
+
+.card:before,
+.card:after {
+  content:"✦";
+  position:absolute;
+  color:#e9cf91;
+  opacity:.7;
+  font-size:19px;
+}
+
+.card:before { top:17px; left:19px; }
+.card:after { bottom:17px; right:19px; }
+
+.date {
+  color:var(--gold);
+  font:12px Arial,sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-align:center;
+}
+
+/* CONTADOR */
+
+.countdown {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin:24px auto 18px;
+  max-width:570px;
+}
+
+.unit {
+  padding:16px 8px;
+  border-radius:15px;
+  background:#080d20bb;
+  border:1px solid #e9d39a55;
+  text-align:center;
+  box-shadow:0 0 15px #e9d39a0c;
+}
+
+.num {
+  display:block;
+  font:clamp(2rem,7vw,3.4rem) Arial,sans-serif;
+  color:#fff1ce;
+  font-weight:300;
+  font-variant-numeric:tabular-nums;
+}
+
+.label {
+  display:block;
+  margin-top:6px;
+  color:#bfc3d8;
+  font:10px Arial,sans-serif;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+
+.lockline {
+  text-align:center;
+  color:var(--muted);
+  font-size:1rem;
+  line-height:1.7;
+  margin:18px auto 0;
+  max-width:540px;
+}
+
+.lockicon {
+  font-size:25px;
+  display:block;
+  margin-bottom:8px;
+}
+
+.hint {
+  text-align:center;
+  color:#aeb2ca;
+  font:11px Arial,sans-serif;
+  letter-spacing:.05em;
+  margin-top:20px;
+}
+
+/* CARTA DEL FUTURO */
+
+.letter {
+  display:none;
+  margin-top:24px;
+  animation:appear 1.3s ease both;
+}
+
+.letter.open { display:block; }
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:none; }
+}
+
+.letter h2 {
+  text-align:center;
+  font-size:clamp(1.8rem,5vw,2.8rem);
+  font-weight:normal;
+  color:var(--gold);
+  margin:0 0 8px;
+}
+
+.letter .to {
+  text-align:center;
+  color:var(--pink);
+  font-style:italic;
+  margin:0 0 30px;
+}
+
+.letter p {
+  font-size:1.12rem;
+  line-height:1.95;
+  color:#f7efdf;
+  margin:0 0 18px;
+}
+
+.letter .strong {
+  text-align:center;
+  color:#ffe2a5;
+  font-size:1.3rem;
+  font-style:italic;
+  margin:28px 0;
+}
+
+.signature {
+  text-align:right;
+  color:var(--pink);
+  font-size:1.35rem;
+  font-style:italic;
+  margin-top:30px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:520px) {
+  .wrap { padding-top:15px; }
+  .scene { height:185px; }
+  .moon { right:8%; width:100px; height:100px; }
+  .countdown { gap:6px; }
+  .unit { padding:13px 4px; }
+  .label { font-size:8px; letter-spacing:.1em; }
+  .card { border-radius:20px; }
+  .garland { height:55px; }
+  .bulb { width:9px; height:14px; }
+  .santa-flight { top:9%; width:260px; }
+  .santa-hat { transform:scale(.8) rotate(18deg); }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation:none !important;
+    transition:none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- SANTA CRUZANDO EL CIELO -->
+<div class="santa-flight" aria-hidden="true">
+  <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg" fill="#080b18">
+
+    <!-- Reno 1 -->
+    <g transform="translate(5 25)">
+      <path d="M20 45 L28 20 L18 8 L25 4 L34 18 L39 3 L45 7 L39 24
+      L52 35 L69 34 L78 44 L65 48 L58 66 L52 66 L55 47
+      L38 48 L34 68 L28 68 L30 46 L16 53 L10 48 Z"/>
+      <path d="M28 20 L16 12 L10 1 L15 0 L22 11 L34 18
+      M37 19 L44 8 L45 -2 L50 0 L48 12 L43 24"
+      fill="none" stroke="#080b18" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="25" cy="28" r="2" fill="#f4d99a"/>
+    </g>
+
+    <!-- Reno 2 -->
+    <g transform="translate(75 18) scale(.9)">
+      <path d="M20 45 L28 20 L18 8 L25 4 L34 18 L39 3 L45 7 L39 24
+      L52 35 L69 34 L78 44 L65 48 L58 66 L52 66 L55 47
+      L38 48 L34 68 L28 68 L30 46 L16 53 L10 48 Z"/>
+      <path d="M28 20 L16 12 L10 1 L15 0 L22 11 L34 18
+      M37 19 L44 8 L45 -2 L50 0 L48 12 L43 24"
+      fill="none" stroke="#080b18" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="25" cy="28" r="2" fill="#f4d99a"/>
+    </g>
+
+    <!-- Reno 3 -->
+    <g transform="translate(145 20) scale(.85)">
+      <path d="M20 45 L28 20 L18 8 L25 4 L34 18 L39 3 L45 7 L39 24
+      L52 35 L69 34 L78 44 L65 48 L58 66 L52 66 L55 47
+      L38 48 L34 68 L28 68 L30 46 L16 53 L10 48 Z"/>
+      <path d="M28 20 L16 12 L10 1 L15 0 L22 11 L34 18
+      M37 19 L44 8 L45 -2 L50 0 L48 12 L43 24"
+      fill="none" stroke="#080b18" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="25" cy="28" r="2" fill="#f4d99a"/>
+    </g>
+
+    <!-- Riendas -->
+    <path d="M205 65 Q220 45 240 55" fill="none" stroke="#080b18" stroke-width="2"/>
+
+    <!-- Trineo -->
+    <path d="M245 65 Q260 83 300 75 L320 65
+    Q325 61 330 66 Q326 79 309 84
+    L264 91 Q245 90 238 76 Z"/>
+    <path d="M248 91 Q278 106 319 89"
+    fill="none" stroke="#080b18" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Santa -->
+    <circle cx="276" cy="42" r="13"/>
+    <path d="M263 45 Q273 34 289 44 L294 62 L257 65 Z"/>
+    <path d="M262 34 Q267 13 287 27 L282 32 Q271 24 263 39 Z"/>
+    <circle cx="287" cy="25" r="6"/>
+    <path d="M267 52 Q278 65 290 51"
+    fill="none" stroke="#080b18" stroke-width="6"/>
+    <path d="M269 64 L265 76 M285 64 L292 76"
+    stroke="#080b18" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Estela -->
+    <path d="M230 57 L215 51 M228 66 L209 66"
+    stroke="#080b18" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- NIEVE -->
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<main class="wrap" id="page">
+
+  <!-- GUIRNALDA DE LUCES -->
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+  </div>
+
+  <header>
+    <div class="eyebrow">Nuestra primera Navidad juntos</div>
+
+    <h1>
+      Feliz Navidad,
+      <em>
+        Mi Adri
+        <span class="santa-hat" aria-hidden="true">
+          <span class="hat-top"></span>
+          <span class="hat-brim"></span>
+          <span class="hat-pom"></span>
+        </span>
+        🤍
+      </em>
+    </h1>
+
+    <p class="subtitle">
+      La primera Navidad de toditas las que nos faltan.
+    </p>
+
+    <p class="gift-message">
+      Mi regalo favorito esta Navidad es tenerte en mi vida. 🤍
+    </p>
+  </header>
+
+  <!-- REGALO DE UNICORNIOS -->
+  <div class="scene" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="planet"></div>
+
+    <div class="gift">
+      <div class="gift-bow"></div>
+      <div class="gift-box"></div>
+      <div class="gift-lid"></div>
+      <div class="gift-ribbon"></div>
+      <div class="gift-knot"></div>
+
+      <span class="gift-sparkle one">✦</span>
+      <span class="gift-sparkle two">✧</span>
+    </div>
+  </div>
+
+  <section class="card" aria-live="polite">
+
+    <div class="date">
+      Esta carta se abre el · 25 de diciembre de 2027 · 12:00 a. m.
+    </div>
+
+    <!-- CONTADOR -->
+    <div id="countdown" class="countdown">
+      <div class="unit">
+        <span class="num" id="days">---</span>
+        <span class="label">Días</span>
+      </div>
+      <div class="unit">
+        <span class="num" id="hours">--</span>
+        <span class="label">Horas</span>
+      </div>
+      <div class="unit">
+        <span class="num" id="minutes">--</span>
+        <span class="label">Minutos</span>
+      </div>
+      <div class="unit">
+        <span class="num" id="seconds">--</span>
+        <span class="label">Segundos</span>
+      </div>
+    </div>
+
+    <!-- CARTA ACTUAL -->
+    <div id="lockline" class="lockline">
+      <span class="lockicon">🔒</span>
+
+      <strong>Amor de mi vida:</strong><br><br>
+
+      Solo a vos se te ocurre proponer una carta que se abre dentro de un año, jaja. Pero quiero expresarte un par de palabras que te demuestren lo feliz que estoy de estar disfrutando nuestra primera Navidad juntos, y también el hecho de que esta cartita garantice un año más eligiéndote cada día.<br><br>
+
+      No te imaginás lo especial que es para mí compartir estas fechas con vos. Quizás para muchas personas sea una Navidad más, pero para mí tiene algo diferente: estás vos, estamos nosotros y tengo la dicha de compartir momentos que, aunque parezcan pequeños, significan muchísimo para mí.<br><br>
+
+      Me hace feliz pensar en todo lo que estamos viviendo, en cada recuerdo que vamos creando y en todas esas experiencias que todavía nos esperan. No quiero dar por sentado ni un solo momento a tu lado, porque de verdad valoro tenerte en mi vida y poder llamarte mi amor.<br><br>
+
+      Y precisamente por eso me gusta tanto esta idea de las cartas. Quiero que esta sea una pequeña tradición nuestra, una forma de dejar constancia de lo que sentimos y de recordarnos que el amor también está en las decisiones que tomamos todos los días.<br><br>
+
+      Así que hoy quiero dejarte una promesa: durante este próximo año voy a seguir eligiéndote. Voy a seguir apostando por nosotros, cuidando lo que tenemos, buscando nuevas maneras de hacerte feliz y construyendo ese futuro que tanto me ilusiona compartir con vos.<br><br>
+
+      No necesito saber exactamente qué nos espera para tener claro lo que quiero. Quiero seguir compartiendo mis días con vos, seguir celebrando tus logros, acompañarte en tus momentos difíciles, reírme de tus ocurrencias y encontrar en tus abrazos ese lugar al que siempre quiero volver.<br><br>
+
+      Gracias por ser parte de mi vida, por esta primera Navidad juntos y por hacerme sentir que tengo a mi lado a una persona con la que quiero vivir muchísimas más.<br><br>
+
+      Y si algo tengo claro esta Navidad, es que no hay regalo que se compare con la dicha de tenerte conmigo.<br><br>
+
+      Con todo mi amor,<br><br>
+
+      <em>Tu Javi. 🤍</em>
+    </div>
+
+    <div id="hint" class="hint">
+      HECHA CON AMOR, PARA SER LEÍDA EN EL MOMENTO JUSTO
+    </div>
+
+    <!-- CARTA DEL 2027 -->
+    <article id="letter" class="letter">
+
+      <h2>Una certeza llamada tú 🤍</h2>
+
+      <p class="to">
+        Para mi Adri, en esta Navidad y siempre.
+      </p>
+
+      <p>Amor de mi vida:</p>
+
+      <p>
+        Si estás leyendo esto, significa que ha pasado un año
+        desde que decidí escribirte estas palabras y guardarlas
+        para vos.
+      </p>
+
+      <p>
+        No sé exactamente cómo habrá sido este año, cuántas
+        cosas habremos vivido, cuántas risas habremos compartido
+        o cuántos nuevos recuerdos habremos construido. Pero
+        hay algo que quiero que sepas desde el momento en que
+        comenzás a leer esta carta:
+      </p>
+
+      <p class="strong">
+        Yo te elegí. Y quiero seguir eligiéndote.
+      </p>
+
+      <p>
+        No quiero que estas palabras sean simplemente una
+        declaración bonita de amor, ni una promesa escrita en
+        un momento de emoción. Quiero que representen una
+        garantía, una certeza de mis sentimientos y de mi
+        elección hacia vos.
+      </p>
+
+      <p>
+        Porque amarte no es solamente disfrutar de los días
+        bonitos, de los abrazos, de las risas o de todos esos
+        pequeños momentos que tanto me gustan. También es
+        reconocer que quiero caminar a tu lado cuando las cosas
+        sean difíciles, aprender con vos, crecer con vos y
+        seguir construyendo algo que nos haga felices a los dos.
+      </p>
+
+      <p>
+        Quiero que nunca tengas que preguntarte si sos mi
+        elección. Quiero que mis acciones, mis palabras y mi
+        manera de amarte te lo recuerden constantemente.
+      </p>
+
+      <p>
+        Si algo deseo que permanezca intacto con el paso del
+        tiempo, es esta certeza: entre tantas personas, tantas
+        posibilidades y tantos caminos, yo quiero compartir
+        el mío con vos.
+      </p>
+
+      <p>
+        No sé qué nos tendrá preparado la vida, pero sí sé
+        qué quiero hacer con ella: seguir descubriéndola
+        a tu lado.
+      </p>
+
+      <p class="strong">
+        Sin saber lo que nos depararía este año, yo te elegí
+        y te seguiré eligiendo por el resto de mi vida.
+      </p>
+
+      <p>
+        Te amo, mi Adri. Gracias por ser vos, por permitirme
+        amarte y por formar parte de mi vida.
+      </p>
+
+      <p>
+        Con todo mi amor, hoy, mañana y en cada día que
+        tengamos por delante.
+      </p>
+
+      <div class="signature">
+        Tu Javi. 🤍
+      </div>
+
+    </article>
+
+  </section>
+</main>
+
+<script>
+
+/* GENERAR MUCHOS COPOS DE NIEVE */
+
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 65; i++) {
+  const flake = document.createElement("span");
+  flake.className = "snowflake";
+
+  flake.textContent = i % 3 === 0 ? "❄" : "•";
+
+  flake.style.setProperty("--x", Math.random() * 100 + "%");
+  flake.style.setProperty("--size", (5 + Math.random() * 13) + "px");
+  flake.style.setProperty("--opacity", (0.25 + Math.random() * 0.65));
+  flake.style.setProperty("--duration", (9 + Math.random() * 16) + "s");
+  flake.style.setProperty("--delay", (-Math.random() * 25) + "s");
+
+  snow.appendChild(flake);
+}
+
+/* FECHA DE APERTURA: 25 DICIEMBRE 2027, 00:00 EL SALVADOR */
+
+const unlockAt =
+  new Date("2027-12-25T00:00:00-06:00").getTime();
+
+const $ = id => document.getElementById(id);
+
+function update() {
+
+  const now = Date.now();
+  const remaining = unlockAt - now;
+
+  if (remaining <= 0) {
+
+    $("days").textContent = "00";
+    $("hours").textContent = "00";
+    $("minutes").textContent = "00";
+    $("seconds").textContent = "00";
+
+    $("countdown").style.display = "none";
+    $("lockline").style.display = "none";
+    $("hint").style.display = "none";
+
+    $("letter").classList.add("open");
+
+    document.title = "Para mi Adri 🤍";
+
+    return;
+  }
+
+  const days = Math.floor(remaining / 86400000);
+
+  const hours = Math.floor(
+    (remaining % 86400000) / 3600000
+  );
+
+  const minutes = Math.floor(
+    (remaining % 3600000) / 60000
+  );
+
+  const seconds = Math.floor(
+    (remaining % 60000) / 1000
+  );
+
+  $("days").textContent =
+    String(days).padStart(3,"0");
+
+  $("hours").textContent =
+    String(hours).padStart(2,"0");
+
+  $("minutes").textContent =
+    String(minutes).padStart(2,"0");
+
+  $("seconds").textContent =
+    String(seconds).padStart(2,"0");
+}
+
+update();
+setInterval(update,1000);
+
+</script>
+
+</body>
+</html>
+
